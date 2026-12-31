@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barra Libre - Tragos para la fiesta</title>
+<meta property="og:title" content="Barra Libre 🍹">
+<meta property="og:description" content="Elegí tu trago y mirá cómo se prepara.">
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Poppins,system-ui,sans-serif;color:#fdf6e3;padding:36px 16px 56px;
+background:radial-gradient(circle at 15% 10%,#3b1d5e 0,transparent 45%),radial-gradient(circle at 90% 30%,#0b4f5c 0,transparent 40%),#0d0b18}
+.wrap{max-width:760px;margin:0 auto;text-align:center}
+h1{font-family:Monoton,cursive;font-weight:400;font-size:clamp(2.4rem,11vw,4.4rem);margin:0;color:#ffe9a8;text-shadow:0 0 8px #ffb627,0 0 28px #ff5d8f}
+.sub{opacity:.8;margin:8px 0 22px}
+.filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+button{font-family:inherit;cursor:pointer}
+.filters button{background:transparent;color:inherit;border:1px solid #ffffff44;border-radius:99px;padding:8px 16px;font-size:.9rem}
+.filters button[aria-pressed=true]{background:#ffe9a8;border-color:#ffe9a8;color:#1b1430;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.chip{background:#ffffff0d;color:inherit;border:1px solid var(--c);border-radius:20px;padding:20px 10px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:inset 0 0 22px -12px var(--c),0 0 14px -8px var(--c);transition:transform .15s}
+.chip:hover{transform:translateY(-3px)}
+.chip span:first-child{font-size:2.3rem}
+.chip span:last-child{font-weight:600;font-size:.95rem;line-height:1.25}
+.foot{margin-top:34px;opacity:.6;font-size:.85rem}
+.share{margin-top:28px;background:#ff5d8f;color:#1b1430;border:0;border-radius:99px;padding:12px 24px;font-weight:600}
+.modal{position:fixed;inset:0;background:#05030ccc;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.card{background:#181329;border:1px solid var(--c,#fff);border-radius:22px;max-width:420px;width:100%;max-height:90vh;overflow:auto;padding:28px 24px;position:relative;text-align:left}
+.close{position:absolute;top:12px;right:14px;background:none;border:0;color:inherit;font-size:1.3rem}
+.memoji{font-size:3rem;text-align:center}
+h2{margin:4px 0;text-align:center;font-size:1.4rem}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:#ffb627;margin:18px 0 6px}
+ul{margin:0;padding-left:18px;line-height:1.7}
+.card p{margin:0;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>BARRA LIBRE</h1>
+<p class="sub">Elegí tu trago y mirá cómo se prepara ✨</p>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<button class="share" id="share">Compartir 🔗</button>
+<p class="foot">Que sea una gran fiesta 🎉 · Si tomás, no manejes.</p>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+<div class="card" id="card">
+<button class="close" id="close" aria-label="Cerrar">✕</button>
+<div class="memoji" id="memoji"></div><h2 id="mtitle"></h2>
+<h3>Ingredientes</h3><ul id="ming"></ul>
+<h3>Preparación</h3><p id="msteps"></p>
+</div>
+</div>
+<script>
+const drinks = [
+{emoji:"🥃",name:"Cuba Libre",color:"#ff5e5e",ing:"2 partes Ron Havana Club 3 Años · 3 partes Coca-Cola · Rodaja de limón · Hielo",steps:"Llená el vaso con hielo hasta arriba. Agregá el ron, completá con Coca-Cola y exprimí un toque de limón. Revolvé suave y listo."},
+{emoji:"🌿",name:"Mojito",color:"#3ddc84",ing:"2 partes Ron Havana Club 3 Años · 1 parte jugo de limón · 2 cdas de azúcar · Hojas de menta · Soda · Hielo",steps:"Machacá la menta con el azúcar y el jugo de limón en el fondo del vaso. Agregá hielo, el ron y completá con soda. Revolvé y decorá con menta fresca."},
+{emoji:"🌱",name:"Mojito sin alcohol",color:"#66bb6a",ing:"1 parte jugo de limón · 2 cdas de azúcar · Hojas de menta · Soda · Hielo",steps:"Machacá la menta con el azúcar y el limón. Agregá hielo y completá con soda. Decorá con menta fresca. Ideal para los que no toman alcohol."},
+{emoji:"🍸",name:"Gin Tonic",color:"#4fc3f7",ing:"1 parte Gin Beefeater · 3 partes agua tónica · Rodajas de limón o pepino · Hielo",steps:"Llená una copa o vaso con abundante hielo. Serví el gin y completá con agua tónica bien fría. Decorá con limón o pepino."},
+{emoji:"🖤",name:"Fernet con Coca",color:"#8d6e63",ing:"1 parte Fernet Branca · 3 partes Coca-Cola · Hielo",steps:"Llená el vaso con hielo, agregá el Fernet y completá con Coca-Cola. Revolvé apenas, sin exagerar."},
+{emoji:"❤️",name:"Aperol Spritz",color:"#ff9800",ing:"2 partes Aperol · 3 partes espumante Salentein Brut Nature · Un toque de soda · Rodaja de naranja · Hielo",steps:"Llená una copa grande con hielo. Agregá el Aperol, después el espumante y un toque de soda. Decorá con naranja."},
+{emoji:"🍊",name:"Negroni",color:"#e64a19",ing:"1 parte Gin Beefeater · 1 parte Vermouth Carpano Rosso · 1 parte Aperol · Cáscara de naranja · Hielo",steps:"En un vaso con hielo, agregá partes iguales de gin, vermouth y Aperol. Revolvé bien y decorá con cáscara de naranja."},
+{emoji:"🍋",name:"Limonada Fresca (sin alcohol)",color:"#aeaa00",ing:"Jugo de limón · Hojas de menta · Azúcar · Soda · Hielo",steps:"Mezclá el jugo de limón con azúcar hasta disolver, agregá hielo, menta y completá con soda. Ideal para los que no toman alcohol."},
+{emoji:"🍇",name:"Vermouth solo",color:"#a1887f",ing:"Vermouth Carpano Rosso · Rodaja de naranja · Hielo · Toque de soda (opcional)",steps:"Serví el vermouth con abundante hielo, decorá con naranja y, si querés, sumá un toque de soda."},
+{emoji:"🥂",name:"Negroni Sbagliato",color:"#d84315",ing:"1 parte Vermouth Carpano Rosso · 1 parte Aperol · 1 parte espumante Salentein Brut Nature · Rodaja de naranja · Hielo",steps:"En una copa con hielo, agregá partes iguales de vermouth, Aperol y espumante. Revolvé suave y decorá con naranja."},
+{emoji:"🌱",name:"Gin Southside",color:"#7cb342",ing:"2 partes Gin Beefeater · 1 parte jugo de limón · 1 parte azúcar (o almíbar) · Hojas de menta · Hielo",steps:"Machacá la menta con el azúcar y el limón, agregá el gin y hielo, agitá bien y colá al servir."},
+{emoji:"🥂",name:"Mimosa",color:"#ffca28",ing:"1 parte jugo de naranja · 1 parte espumante Salentein Brut Nature",steps:"Serví el jugo de naranja bien frío en una copa y completá con espumante. Revolvé apenas."},
+{emoji:"🌅",name:"Havana Sunrise",color:"#ff7043",ing:"2 partes Ron Havana Club 3 Años · 3 partes jugo de naranja · Hielo · Rodaja de naranja",steps:"Llená el vaso con hielo, agregá el ron y completá con jugo de naranja. Decorá con una rodaja de naranja."}
+];
+const $=id=>document.getElementById(id);
+const sinAlcohol=d=>/sin alcohol/i.test(d.name);
+const filtros={"Todos":()=>true,"Con alcohol":d=>!sinAlcohol(d),"Sin alcohol":sinAlcohol};
+function render(f){
+  $("grid").replaceChildren(...drinks.filter(filtros[f]).map(d=>{
+    const b=document.createElement("button");b.className="chip";b.style.setProperty("--c",d.color);
+    b.innerHTML="<span>"+d.emoji+"</span><span>"+d.name+"</span>";b.onclick=()=>abrir(d);return b;}));
+  [...$("filters").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===f));
+}
+Object.keys(filtros).forEach(f=>{const b=document.createElement("button");b.textContent=f;b.onclick=()=>render(f);$("filters").appendChild(b);});
+function abrir(d){
+  $("card").style.setProperty("--c",d.color);$("memoji").textContent=d.emoji;$("mtitle").textContent=d.name;
+  $("ming").replaceChildren(...d.ing.split(" · ").map(t=>{const li=document.createElement("li");li.textContent=t;return li;}));
+  $("msteps").textContent=d.steps;$("modal").classList.add("open");
+}
+const cerrar=()=>$("modal").classList.remove("open");
+$("close").onclick=cerrar;
+$("modal").onclick=e=>{if(e.target.id==="modal")cerrar();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cerrar();});
+$("share").onclick=async()=>{
+  try{
+    if(navigator.share)await navigator.share({title:"Barra Libre",url:location.href});
+    else{await navigator.clipboard.writeText(location.href);$("share").textContent="Link copiado ✔";}
+  }catch(e){}
+};
+render("Todos");
+</script>
+</body>
+</html>
