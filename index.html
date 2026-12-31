@@ -70,6 +70,12 @@ const drinks = [
 {emoji:"🥂",name:"Mimosa",color:"#ffca28",ing:"1 parte jugo de naranja · 1 parte espumante Salentein Brut Nature",steps:"Serví el jugo de naranja bien frío en una copa y completá con espumante. Revolvé apenas."},
 {emoji:"🌅",name:"Havana Sunrise",color:"#ff7043",ing:"2 partes Ron Havana Club 3 Años · 3 partes jugo de naranja · Hielo · Rodaja de naranja",steps:"Llená el vaso con hielo, agregá el ron y completá con jugo de naranja. Decorá con una rodaja de naranja."}
 ];
+drinks.push(
+{emoji:"🏖️",name:"Sex on the Beach",color:"#ff6f91",ing:"2 partes Vodka · 1 parte licor de durazno · 2 partes jugo de naranja · 2 partes jugo de arándanos · Hielo · Rodaja de naranja",steps:"Llená un vaso largo con hielo, agregá el vodka, el licor y los jugos. Revolvé suave y decorá con naranja."},
+{emoji:"🍑",name:"Virgin Sex on the Beach (sin alcohol)",color:"#ffab91",ing:"2 partes jugo de durazno · 2 partes jugo de naranja · 2 partes jugo de arándanos · Hielo · Rodaja de naranja",steps:"Llená un vaso largo con hielo, agregá los jugos, revolvé suave y decorá con naranja."},
+{emoji:"🪛",name:"Destornillador",color:"#ffb300",ing:"1 parte Vodka · 3 partes jugo de naranja · Hielo · Rodaja de naranja",steps:"Llená el vaso con hielo, agregá el vodka y completá con jugo de naranja. Revolvé y decorá."},
+{emoji:"🧊",name:"Caipiroska",color:"#c5e1a5",ing:"2 partes Vodka · 1 lima o medio limón en trozos · 2 cdas de azúcar · Hielo picado",steps:"Machacá la lima con el azúcar en el vaso. Agregá hielo picado y el vodka, y revolvé bien."}
+);
 const $=id=>document.getElementById(id);
 const sinAlcohol=d=>/sin alcohol/i.test(d.name);
 const filtros={"Todos":()=>true,"Con alcohol":d=>!sinAlcohol(d),"Sin alcohol":sinAlcohol};
